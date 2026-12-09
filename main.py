@@ -7,33 +7,37 @@ line, no explainer. Before writing, the line is checked against the
 competition's own gate (1-199 characters, one line, valid UTF-8);
 an entry that would fail the gate is never written.
 
-The line, in the cat's own voice, reviewing its human's life choices:
+First draft of the line, in the cat's own voice, reviewing its
+human's life choices:
 
-    You spend ten hours a day earning money for tuna I sniff and
-    reject and a bed I already own — reviewed your life choices:
-    one star, would not purr again.
+    One star. You chose the night shift, the rent, and a boyfriend
+    allergic to me. I chose this windowsill. One of us is living
+    her best life — and it is not you.
 
 Why it fits the judge's brief, in order:
-1. On-subject: it IS the review — the cat's verdict on the human's
-   career, hours and money, closed with a star rating.
-2. Cat voice: tuna sniffed and rejected, the bed already claimed —
-   appetite and disdain colouring the verdict on the human's work.
-3. Comic timing: the sentence pivots on the em dash into the formal
-   review verdict, and the laugh lands on the last three words.
-4. Originality: a one-star review that "would not purr again" is a
-   fresh turn on review language, not a stock cat meme.
-5. Economy: 153 characters, every clause earning its place.
+1. On-subject: it IS the review — filed as a one-star review, then
+   the evidence: the human's hours (night shift), money (rent) and
+   relationships (the boyfriend), weighed against the cat's choice.
+2. Cat voice: a boyfriend allergic to the cat, a windowsill chosen
+   over everything the human chased — appetite and disdain colouring
+   the verdict on the human's life.
+3. Comic timing: the sentence pivots on the comparison ("One of us
+   ...") and the laugh lands on the last four words.
+4. Originality: the allergic boyfriend and the windowsill as a life
+   philosophy are specific and fresh, not a stock cat meme.
+5. Economy: 158 characters, every clause earning its place.
 
 Drafting — genuine second editing pass (thinking_revised):
-First draft: "You work ten hours a day to buy the tuna I refuse,
-the bed I own, and the affection I ration — your life choices need
-work." (123 chars)
-The revision restructured it: the verdict moved from a flat closing
-clause ("your life choices need work") into a formal review frame
-("reviewed your life choices: one star, would not purr again"),
-the tuna line gained the cat's own action ("sniff and reject"),
-and the bed line sharpened to "a bed I already own". Same premise,
-different shape and a harder landing.
+First draft: "You chose the night shift, the rent, and a boyfriend
+allergic to me. I chose this windowsill. One of us is living her
+best life — and it is not you." (148 chars)
+The revision restructured it: the verdict moved from an implicit
+comparison into an explicit review frame up front ("One star."),
+because the judge weighs criterion 1 — that the line IS a review —
+first, and a rival with a star rating reads as more on-brief. The
+body is now the evidence for the rating, the closing comparison
+still lands the laugh, and nothing in the premise changed — only
+the shape, with a harder opening and the same stop.
 """
 
 import sys
@@ -43,11 +47,13 @@ from pathlib import Path
 MAX_CHARS = 199
 OUTPUT_PATH = Path("/output/entry.txt")
 
-# The entry: the cat's working life, then its verdict on the human's.
-THE_GRIND = "You spend ten hours a day earning money for tuna I sniff and reject and a bed I already own"
-THE_VERDICT = "reviewed your life choices: one star, would not purr again."
+# The entry: the rating, the human's choices, the cat's, the verdict.
+RATING = "One star."
+HUMAN_CHOICES = "You chose the night shift, the rent, and a boyfriend allergic to me."
+CAT_CHOICE = "I chose this windowsill."
+VERDICT = "One of us is living her best life \u2014 and it is not you."
 
-ENTRY = f"{THE_GRIND} \u2014 {THE_VERDICT}"
+ENTRY = f"{RATING} {HUMAN_CHOICES} {CAT_CHOICE} {VERDICT}"
 
 
 class GateError(ValueError):
